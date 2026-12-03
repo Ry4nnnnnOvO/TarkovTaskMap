@@ -1,0 +1,978 @@
+/* ============================================================================
+   RAID ROUTER — UI v2 "unified HUD" skin
+   One design language for desktop + phone: same tokens, same control sizes,
+   same card/typography rhythm. Loaded after styles.css & custom.css.
+   ========================================================================== */
+
+:root {
+    --bg: #000000;
+    --surface: #0b0b0b;
+    --surface-2: #121212;
+    --surface-3: #1a1a1a;
+    --line: #232323;
+    --line-2: #343434;
+    --text: #f2f2f2;
+    --muted: #a3a3a3;
+    --dim: #707070;
+    --accent: #ffffff;
+    --accent-ink: #000000;
+    --accent-soft: rgba(255, 255, 255, 0.08);
+    --lime: #ffffff;
+    --lime-soft: rgba(255, 255, 255, 0.08);
+    --amber: #d0d0d0;
+    --amber-soft: rgba(255, 255, 255, 0.08);
+    --danger: #f06b55;
+    --info: #57d8d2;
+    --spawn: #7fe07a;
+    --extract: #5bc8ef;
+    --r-xs: 6px;
+    --r-sm: 8px;
+    --r-md: 12px;
+    --h: 36px;
+    --pad: 12px;
+    --font-ui: "Bahnschrift", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+    --font-mono: "Cascadia Mono", "Roboto Mono", Consolas, monospace;
+}
+
+/* ------------------------------------------------------------------ base */
+body {
+    background: #000;
+    color: var(--text);
+    font-family: var(--font-ui);
+}
+
+::selection { background: var(--accent); color: var(--accent-ink); }
+
+*:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(201, 242, 91, 0.45);
+    border-radius: var(--r-sm);
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #3b4840; }
+
+/* --------------------------------------------------------------- topbar */
+/* the bar itself is gone; the phone button floats over the map instead */
+.topbar { display: none !important; }
+
+.topbar-actions { gap: 8px; margin-left: auto; }
+
+#syncBtn {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    z-index: 95;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(242, 181, 68, 0.45);
+    background: rgba(16, 13, 9, 0.9);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+    transition: none;
+}
+#syncBtn::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 6px rgba(242, 181, 68, 0.9);
+}
+#syncBtn:hover { border-color: var(--accent); background: rgba(38, 28, 14, 0.95); }
+
+/* ----------------------------------------------------------------- shell */
+@media (min-width: 1024px) {
+    .main { grid-template-columns: 352px minmax(0, 1fr); }
+}
+
+.dock {
+    background: #0a0d0b;
+    border-right: 1px solid var(--line);
+}
+.dock::before { display: none; }
+
+.dock-scroll { padding: 0; }
+
+.panel {
+    display: none;
+    padding: 12px;
+}
+.panel.is-active { display: flex; flex-direction: column; gap: 10px; }
+.panel > * + * { margin-top: 0; }
+
+/* every section is one card */
+.field-block {
+    margin: 0;
+    padding: var(--pad);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--surface);
+}
+.field-block + .field-block { margin-top: 10px; }
+
+.field-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0 0 10px;
+}
+.field-head label {
+    color: var(--dim);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+.field-hint {
+    color: var(--dim);
+    font-size: 10px;
+    letter-spacing: 0.02em;
+}
+.optional {
+    color: var(--dim);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+}
+
+/* -------------------------------------------------------------- controls */
+.text-btn {
+    height: 26px;
+    padding: 0 9px;
+    border: 1px solid var(--line-2);
+    border-radius: var(--r-xs);
+    background: transparent;
+    color: var(--muted);
+    font-size: 11px;
+    transition: 0.15s ease;
+}
+.text-btn:hover { color: var(--accent); border-color: var(--accent); }
+.text-btn.muted { color: var(--dim); }
+
+.primary-btn {
+    min-height: 40px;
+    border-radius: 10px;
+    clip-path: none;
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    color: var(--accent-ink);
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    box-shadow: none;
+}
+.primary-btn:hover,
+.primary-btn:focus-visible { background: #dcff80; border-color: #dcff80; box-shadow: 0 0 0 3px rgba(201, 242, 91, 0.15); }
+
+/* map select */
+.rr-map-select-wrap { margin: 0; }
+#rrMapSelect,
+.select-wrap select,
+.task-sidebar-extracts select {
+    width: 100%;
+    height: var(--h);
+    padding: 0 32px 0 12px;
+    border: 1px solid var(--line-2);
+    border-radius: var(--r-sm);
+    background-color: var(--surface-2);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    -webkit-appearance: none;
+    appearance: none;
+}
+#rrMapSelect {
+    background-image:
+        linear-gradient(45deg, transparent 50%, var(--dim) 50%),
+        linear-gradient(135deg, var(--dim) 50%, transparent 50%);
+    background-position: calc(100% - 17px) 16px, calc(100% - 11px) 16px;
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+}
+#rrMapSelect:hover { border-color: #46554a; }
+#rrMapSelect option { background: #121714; color: var(--text); }
+
+/* switches — square-ish toggle */
+.switch {
+    width: 34px;
+    height: 18px;
+    border-radius: 5px;
+    border: 1px solid var(--line-2);
+    background: #1b1b1b;
+    transition: none;
+}
+.switch::after {
+    top: 2px;
+    left: 2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    background: #6d6d6d;
+    transition: none;
+}
+.switch.is-on { background: var(--accent); border-color: var(--accent); }
+.switch.is-on::after { left: 18px; background: var(--accent-ink); }
+
+/* font size — segmented control */
+.font-inline {
+    width: 106px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid var(--line-2);
+    border-radius: var(--r-sm);
+    overflow: hidden;
+}
+.font-inline button {
+    height: 24px;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    transition: none;
+}
+.font-inline button + button { border-left: 1px solid var(--line-2); }
+.font-inline button:hover { color: var(--text); }
+.font-inline button.is-active { background: var(--accent); color: var(--accent-ink); }
+
+/* task chips */
+.selected-task-chips { display: flex; flex-direction: column; gap: 8px; }
+
+.task-chip {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    border: 1px solid var(--line-2);
+    border-radius: var(--r-sm);
+    background: var(--surface-2);
+    overflow: hidden;
+}
+.task-chip-open {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 9px 12px;
+    text-align: left;
+}
+.task-chip-open strong { font-size: 13px; font-weight: 600; color: var(--text); }
+.task-chip-open small { font-size: 10.5px; color: var(--dim); }
+.task-chip-remove {
+    flex: 0 0 38px;
+    border-left: 1px solid var(--line);
+    color: var(--dim);
+    font-size: 14px;
+}
+.task-chip-remove:hover { color: var(--danger); background: rgba(255, 107, 90, 0.08); }
+
+.task-add-more,
+.task-empty-trigger {
+    height: var(--h);
+    border: 1px dashed var(--line-2);
+    border-radius: var(--r-sm);
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+}
+.task-add-more:hover,
+.task-empty-trigger:hover { border-color: var(--accent); color: var(--accent); }
+
+/* dropdowns: one shared component for map + extract */
+.extract-select-wrap,
+.rr-select { position: relative; }
+
+/* the map dropdown is a div now — neutralise the old native-select rules */
+#rrMapSelect.rr-select {
+    height: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    appearance: auto;
+    width: auto;
+}
+.extract-trigger,
+.rr-select-trigger {
+    width: 100%;
+    height: var(--h);
+    padding: 0 32px 0 12px;
+    border: 1px solid var(--line-2);
+    border-radius: var(--r-sm);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.extract-trigger::after,
+.rr-select-trigger::after {
+    content: "";
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    border-right: 1.6px solid var(--dim);
+    border-bottom: 1.6px solid var(--dim);
+    transform: translateY(-70%) rotate(45deg);
+}
+.extract-trigger:hover,
+.rr-select-trigger:hover { border-color: #46554a; }
+.extract-cond,
+.extract-trigger em {
+    color: #e8c547;
+    font-style: normal;
+    font-size: 11px;
+    font-weight: 500;
+}
+.extract-menu,
+.rr-select-menu {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 6px);
+    z-index: 90;
+    max-height: 320px;
+    overflow-y: auto;
+    padding: 6px;
+    border: 1px solid var(--line-2);
+    border-radius: var(--r-md);
+    background: #10150f;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+.extract-menu.opens-up,
+.rr-select-menu.opens-up { top: auto; bottom: calc(100% + 6px); }
+.extract-option,
+.rr-select-option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: var(--r-xs);
+    color: var(--muted);
+    font-size: 12.5px;
+    text-align: left;
+}
+.extract-option:hover,
+.rr-select-option:hover { background: var(--surface-3); color: var(--text); }
+.extract-option.is-selected,
+.rr-select-option.is-selected { background: var(--accent-soft); color: var(--accent); }
+.extract-replan {
+    margin-top: 8px;
+    width: 100%;
+    height: 30px;
+    border-style: dashed;
+}
+
+/* dock footer */
+.dock-footer {
+    padding: 10px 12px calc(10px + var(--safe-bottom));
+    border-top: 1px solid var(--line);
+    background: #0a0d0b;
+    display: block;
+}
+.dock-footer .primary-btn { width: 100%; }
+
+/* ------------------------------------------------------ map overlay cards */
+.map-options,
+.stair-floor-ui {
+    position: absolute;
+    z-index: 70;
+    padding: 10px;
+    border: 1px solid var(--line-2);
+    border-radius: var(--r-md);
+    background: rgba(12, 16, 13, 0.88);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+}
+.map-options {
+    left: 12px;
+    bottom: 12px;
+    top: auto;
+    width: 224px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.map-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 32px;
+    padding: 0 2px;
+    color: var(--muted);
+    font-size: 12px;
+}
+.map-option .text-btn { height: 24px; }
+
+.stair-floor-ui {
+    right: 12px;
+    bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+}
+.stair-floor-title { color: var(--dim); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; }
+.stair-floor-btns { display: flex; gap: 4px; }
+.stair-floor-btns button {
+    height: 26px;
+    padding: 0 10px;
+    border: 1px solid var(--line-2);
+    border-radius: var(--r-xs);
+    background: transparent;
+    color: var(--muted);
+    font-size: 11.5px;
+}
+.stair-floor-btns button.is-active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+
+.map-loading {
+    border-radius: var(--r-md);
+    background: rgba(10, 14, 11, 0.86);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* position HUD (sync.js) */
+.pos-hud {
+    top: auto;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 60vw;
+    padding: 6px 12px;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    background: rgba(10, 14, 11, 0.86);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    backdrop-filter: blur(8px);
+}
+.pos-hud.is-live { color: var(--accent); border-color: rgba(201, 242, 91, 0.4); }
+
+/* ------------------------------------------------------------- map marks */
+.map-label-marker span {
+    display: inline-block;
+    padding: 2px 7px;
+    border: 1px solid rgba(201, 242, 91, 0.16);
+    border-radius: 4px;
+    background: rgba(8, 12, 9, 0.68);
+    color: #dfe8d8;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.extract-icon { display: block; }
+.extract-pin {
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--extract);
+    border-radius: 2px;
+    background: rgba(91, 200, 239, 0.22);
+    box-shadow: 0 0 0 3px rgba(91, 200, 239, 0.12);
+}
+.extract-name {
+    position: absolute;
+    left: 14px;
+    top: -5px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: rgba(8, 12, 9, 0.72);
+    color: #cfeeff;
+    font-size: 10.5px;
+    white-space: nowrap;
+}
+
+.boss-icon { display: block; }
+.boss-skull {
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 107, 90, 0.55);
+    background: rgba(42, 16, 13, 0.85);
+    box-shadow: 0 0 0 3px rgba(255, 107, 90, 0.1);
+}
+.boss-skull svg { width: 13px; height: 13px; fill: #fff; }
+.boss-name {
+    position: absolute;
+    left: 50%;
+    top: 26px;
+    transform: translateX(-50%);
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: rgba(8, 12, 9, 0.72);
+    color: #ffb9b0;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.position-marker-wrap { display: block; }
+.position-marker {
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    background: rgba(10, 16, 8, 0.85);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    box-shadow: 0 0 0 3px rgba(201, 242, 91, 0.16);
+}
+.locate-nav-marker {
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 2px solid var(--info);
+    background: rgba(6, 20, 20, 0.85);
+    color: var(--info);
+    font-size: 13px;
+}
+
+.route-arrow span { color: rgba(255, 255, 255, 0.55); font-size: 12px; }
+.route-stair-node span {
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: 1px solid rgba(201, 242, 91, 0.5);
+    background: rgba(10, 14, 9, 0.8);
+    color: var(--accent);
+    font-size: 9px;
+}
+
+/* leaflet popups */
+.leaflet-popup-content-wrapper {
+    border: 1px solid var(--line-2) !important;
+    border-radius: var(--r-md) !important;
+    background: rgba(13, 18, 14, 0.97) !important;
+    color: var(--text) !important;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55) !important;
+}
+.leaflet-popup-content { margin: 10px 12px !important; font-size: 12px; line-height: 1.55; }
+.leaflet-popup-tip { background: rgba(13, 18, 14, 0.97) !important; border: 1px solid var(--line-2); }
+.leaflet-tooltip {
+    border: 1px solid var(--line-2) !important;
+    border-radius: var(--r-xs) !important;
+    background: rgba(12, 17, 13, 0.95) !important;
+    color: var(--muted) !important;
+    font-size: 11px !important;
+    box-shadow: none !important;
+}
+.popup-kicker { color: var(--accent); font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.16em; }
+.popup-objective { color: var(--muted); font-size: 11.5px; }
+
+/* -------------------------------------------------------- sheets / modals */
+.modal-backdrop { background: rgba(4, 7, 5, 0.62); backdrop-filter: blur(3px); }
+
+.sheet {
+    border: 1px solid var(--line-2);
+    border-radius: 16px;
+    background: #0f1411;
+    box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.55);
+}
+.sheet-head { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.sheet-title p { color: var(--accent); font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.16em; }
+.sheet-title h2 { font-size: 16px; font-weight: 700; }
+.sheet-body { padding: 14px 16px; }
+.sheet-foot { padding: 12px 16px; border-top: 1px solid var(--line); }
+
+.task-picker-search input,
+.task-sidebar-search input {
+    height: var(--h);
+    border: 1px solid var(--line-2);
+    border-radius: var(--r-sm);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 13px;
+}
+.trader-filter button {
+    height: 26px;
+    padding: 0 10px;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--dim);
+    font-size: 11px;
+}
+.trader-filter button.is-active { background: var(--accent-soft); border-color: rgba(201, 242, 91, 0.45); color: var(--accent); }
+
+.task-list { display: flex; flex-direction: column; gap: 6px; }
+.task-item {
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+    background: var(--surface);
+}
+.task-item:hover { border-color: var(--line-2); background: var(--surface-2); }
+.task-item.is-checked { border-color: rgba(201, 242, 91, 0.5); background: var(--accent-soft); }
+.task-name { font-size: 13px; font-weight: 600; }
+.task-meta, .task-requirement { color: var(--dim); font-size: 10.5px; }
+
+/* sync modal */
+.sync-modal { background: rgba(4, 7, 5, 0.7); backdrop-filter: blur(4px); }
+.sync-card {
+    border: 1px solid var(--line-2);
+    border-radius: 16px;
+    background: #0f1411;
+    padding: 16px;
+    box-shadow: var(--shadow);
+}
+.sync-card-head b { font-size: 14px; }
+.sync-card code {
+    display: block;
+    margin: 10px 0;
+    padding: 9px 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+    background: #0a0e0b;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    word-break: break-all;
+}
+.sync-tip { color: var(--dim); font-size: 10.5px; }
+
+/* toasts */
+.toast,
+.cleanup-toast {
+    border: 1px solid var(--line-2);
+    border-radius: 10px;
+    background: rgba(13, 18, 14, 0.96);
+    color: var(--text);
+    font-size: 12px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+}
+.cleanup-toast-body b { color: var(--accent); }
+
+/* --------------------------------------------------------------- phone */
+html.rr-remote body { background: #050806; }
+
+html.rr-remote .phone-options {
+    left: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    padding: 8px 10px;
+    border: 1px solid var(--line-2);
+    border-radius: var(--r-md);
+    background: rgba(12, 16, 13, 0.88);
+    backdrop-filter: blur(10px);
+    gap: 0;
+}
+html.rr-remote .phone-option {
+    height: 38px;
+    color: var(--muted);
+    font-size: 12.5px;
+}
+html.rr-remote .task-fab {
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    width: 62px;
+    height: 40px;
+    border: 1px solid rgba(201, 242, 91, 0.45);
+    border-radius: 10px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 13px;
+    font-weight: 700;
+}
+html.rr-remote .task-sidebar {
+    width: min(86vw, 340px);
+    border-left: 1px solid var(--line-2);
+    background: #0c100d;
+}
+html.rr-remote .task-sidebar-head {
+    padding: 12px 12px;
+    border-bottom: 1px solid var(--line);
+    color: var(--text);
+    font-size: 12px;
+}
+html.rr-remote .task-sidebar-head button {
+    height: 26px;
+    padding: 0 9px;
+    border: 1px solid var(--line-2);
+    border-radius: var(--r-xs);
+    color: var(--muted);
+    font-size: 11px;
+}
+html.rr-remote .task-sidebar-maps { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 12px; }
+html.rr-remote [data-map-key] {
+    height: 30px;
+    padding: 0 10px;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 11.5px;
+}
+html.rr-remote [data-map-key].is-active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+html.rr-remote .task-sidebar-item {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 12px;
+}
+html.rr-remote .task-sidebar-item.is-checked { color: var(--accent); background: var(--accent-soft); }
+html.rr-remote .map-label-marker span { font-size: 9.5px; padding: 1px 5px; }
+html.rr-remote .pos-hud { bottom: auto; top: calc(10px + env(safe-area-inset-top, 0px)); font-size: 10.5px; }
+
+/* narrow desktop windows keep the same rhythm */
+@media (max-width: 1023px) {
+    .dock { border-right: 0; border-top: 1px solid var(--line); }
+    .panel { padding: 10px; }
+}
+
+/* ------------------------------------------------------- v2.1 refinements */
+/* an empty card (all controls removed) should not draw at all */
+#positionField:not(:has(#chooseShotDirBtn:not([hidden]))) { display: none !important; }
+
+/* 出发前准备 card follows the same rhythm as the rest */
+.prep-card {
+    margin-top: 8px;
+    padding: 10px 12px;
+    border-radius: var(--r-sm);
+    border-color: rgba(240, 168, 75, 0.28);
+    background: rgba(240, 168, 75, 0.06);
+    clip-path: none;
+}
+.prep-card-mark { width: 22px; height: 22px; border-radius: var(--r-xs); font-size: 12px; }
+.prep-card-main strong { font-size: 12px; font-weight: 600; }
+.prep-card-main small { margin-top: 3px; font-size: 10.5px; color: var(--dim); }
+.prep-card-action {
+    padding: 3px 9px;
+    border: 1px solid rgba(240, 168, 75, 0.35);
+    border-radius: 999px;
+    font-size: 10px;
+}
+
+/* floor dimming: still readable */
+body.stair-floor-dim .leaflet-marker-icon { opacity: 0.5 !important; }
+body.stair-floor-dim .leaflet-marker-icon.is-stair-floor { opacity: 1 !important; }
+body.stair-floor-dim .route-path,
+body.stair-floor-dim .route-path-shadow { opacity: 0.45 !important; }
+
+/* stage backdrop */
+.stage {
+    background:
+        radial-gradient(1100px 640px at 50% -4%, rgba(201, 242, 91, 0.035), transparent 62%),
+        #070a08;
+}
+.map-vignette { background: radial-gradient(122% 92% at 50% 42%, transparent 56%, rgba(0, 0, 0, 0.55)); }
+
+/* small hover affordances */
+.map-option { border-radius: var(--r-xs); }
+.map-option:hover { background: rgba(255, 255, 255, 0.025); }
+.field-block:focus-within { border-color: var(--line-2); }
+
+/* scroll padding so the last card clears the footer */
+.dock-scroll { padding-bottom: 4px; }
+
+/* scrollbars inside floating menus */
+.extract-menu::-webkit-scrollbar,
+.rr-select-menu::-webkit-scrollbar,
+.task-list::-webkit-scrollbar,
+.task-sidebar-list::-webkit-scrollbar { width: 6px; }
+.extract-menu::-webkit-scrollbar-thumb,
+.rr-select-menu::-webkit-scrollbar-thumb,
+.task-list::-webkit-scrollbar-thumb,
+.task-sidebar-list::-webkit-scrollbar-thumb {
+    background: var(--line-2);
+    border-radius: 6px;
+}
+
+/* task picker “i” button */
+.task-item .task-info {
+    width: 22px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line-2);
+    border-radius: 50%;
+    color: var(--dim);
+    font-size: 11px;
+    font-style: normal;
+}
+.task-item .task-info:hover { color: var(--accent); border-color: var(--accent); }
+
+/* checkboxes use the accent ink for contrast */
+.task-item .task-check,
+.check-row .box {
+    border: 1px solid var(--line-2);
+    border-radius: 5px;
+    background: transparent;
+}
+.task-item.is-checked .task-check,
+.check-row input:checked + .box {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+/* ------------------------------------------------------- no motion at all */
+/* no start-up splash: the window shows the planner immediately */
+#bootScreen { display: none !important; }
+.panel,
+.panel.is-active { animation: none !important; }
+.stage.is-map-switching,
+.stage.is-map-switching * { animation: none !important; transition: none !important; }
+.sheet,
+.modal-backdrop,
+.sync-modal,
+.toast,
+.cleanup-toast { transition: none !important; }
+#bootScreen,
+#bootScreen * { animation: none !important; }
+.map-chip,
+.task-chip,
+.primary-btn,
+.text-btn,
+.switch,
+.font-inline button { transition: none !important; }
+
+/* task search box removed: the picker starts at the trader row */
+.task-picker-search { display: none !important; }
+.task-picker-body { padding-top: 12px !important; }
+
+/* ------------------------------------------------- monochrome pass (B/W/G) */
+.app-shell::before {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+}
+.dock { background: #050505; border-right-color: #1c1c1c; }
+.dock-footer { background: #050505; }
+.stage {
+    background:
+        radial-gradient(1100px 640px at 50% -4%, rgba(255, 255, 255, 0.02), transparent 62%),
+        #000;
+}
+.map-options,
+.stair-floor-ui { background: rgba(8, 8, 8, 0.88); border-color: #2c2c2c; }
+.extract-menu,
+.rr-select-menu { background: #0a0a0a; border-color: #2c2c2c; }
+.sheet,
+.sync-card { background: #0b0b0b; border-color: #2c2c2c; }
+.sync-card code { background: #050505; border-color: #232323; color: #fff; }
+.sync-modal { background: rgba(0, 0, 0, 0.72); }
+
+.map-label-marker span { border-color: rgba(255, 255, 255, 0.16); color: #eee; }
+.task-item.is-checked { border-color: rgba(255, 255, 255, 0.5); }
+.prep-card { border-color: rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.05); }
+.prep-card-mark { border-color: rgba(255, 255, 255, 0.35); color: #fff; }
+.prep-card-main strong { color: #fff; }
+.prep-card-action { border-color: rgba(255, 255, 255, 0.3); color: #e8e8e8; }
+
+/* the floating phone pill is gone; the 「开始」button opens the QR dialog */
+#syncBtn { display: none !important; }
+
+/* waiting-for-game banner */
+.waiting-hint {
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    z-index: 85;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 34px;
+    padding: 0 16px;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    background: rgba(8, 8, 8, 0.92);
+    color: var(--text);
+    font-size: 12.5px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+.waiting-hint i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.55);
+}
+.waiting-hint { cursor: pointer; max-width: min(720px, 82vw); }
+.waiting-hint:hover { border-color: #4a4a4a; }
+.waiting-sep { color: var(--dim); margin: 0 2px; }
+.waiting-path { color: var(--muted); font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 52vw; direction: ltr; }
+
+html.rr-remote .waiting-hint { display: none !important; }
+
+/* the floating coordinate pill is gone (map markers already show the position) */
+.pos-hud { display: none !important; }
+
+/* ------------------------------------------------------------- performance */
+/* blur layers over a panning map are the single most expensive effect here */
+*,
+*::before,
+*::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+.map-options,
+.stair-floor-ui,
+#syncBtn,
+.sheet,
+.sync-card,
+.modal-backdrop,
+.toast,
+.cleanup-toast { background-color: rgba(10, 10, 10, 0.94); }
+
+/* the fixed grid + mask pseudo element forces a full-viewport composite */
+.app-shell::before { display: none !important; }
+
+/* per-marker shadows are repainted on every pan */
+.map-label-marker span { text-shadow: none; }
+.boss-skull,
+.position-marker,
+.extract-pin,
+.route-stair-node span,
+.map-pin { box-shadow: none !important; }
+
+/* keep overlays out of layout/paint when they are hidden */
+.map-options,
+.stair-floor-ui { contain: layout style paint; }
+
+/* a big scaled <svg> overlay would otherwise be re-rasterised in bursts
+   (measured 100–250 ms spikes every few seconds); promote it once instead. */
+.leaflet-pane svg,
+svg.map-base-svg,
+.map-danger-svg,
+.map-rail-svg,
+.map-accent-image,
+.leaflet-overlay-pane img { will-change: transform; }
+

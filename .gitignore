@@ -1,0 +1,10 @@
+# build output
+dist/
+
+# dependencies
+node_modules/
+
+# local noise
+*.log
+.DS_Store
+Thumbs.db

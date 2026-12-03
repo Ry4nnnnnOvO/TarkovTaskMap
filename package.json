@@ -1,0 +1,17 @@
+{
+  "name": "tarkov-task-navigator",
+  "productName": "Tarkov Task Map",
+  "version": "0.5.2",
+  "description": "Tarkov Task Map — 离线卫星地图 + 任务路线规划器（Electron 桌面版）",
+  "main": "main.js",
+  "type": "commonjs",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build": "bash scripts/build-portable.sh"
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.3.6",
+    "electron": "33.2.0"
+  }
+}
